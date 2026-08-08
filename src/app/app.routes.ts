@@ -19,8 +19,18 @@ export const routes: Routes = [
         ]
     },
     {
+        path:'tables',
+        children:[
+            {
+                path:'selection-checkbox',
+                loadComponent:()=>import('./pages/tables/component/selection-checkbox/selection-checkbox.component').then(m=>m.SelectionCheckboxComponent)
+            }
+
+        ]
+    },
+    {
         path:'**',
-        redirectTo:'dialogs/dinamic',
+        redirectTo:'tables/selection-checkbox',
     
     }
 ];

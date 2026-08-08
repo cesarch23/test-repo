@@ -1,0 +1,58 @@
+<div class="pt-4">
+    <div class="selected-header">
+      <span>{{ selectedProducts().length }} producto(s) seleccionado(s)</span>
+    </div>
+    <p-table [value]="products" [tableStyle]="{ 'min-width': '80rem' }" paginator="true" [rows]="5"
+        [rowsPerPageOptions]="[5,10,20]"
+        selectionMode="multiple"
+        dataKey="id"
+        [(selection)]="selectedProducts"
+        selectionPageOnly="true"
+        [scrollable]="true" 
+        scrollHeight="flex"
+        >
+        
+        <ng-template #header>
+            <tr>
+                <th style="width: 4rem"><p-tableHeaderCheckbox /></th>
+                <th>ID</th>
+                <th>Code</th>
+    
+                <th>Description</th>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Rating</th>
+                <th>Created At</th>
+            </tr>
+        </ng-template>
+        <ng-template #body let-product>
+            <tr>
+                <td>
+                    <p-tableCheckbox [value]="product" />
+                </td>
+                <td>{{ product.id }}</td>
+                <td>{{ product.code }}</td>
+                <td>
+                    <span class="description-cell" [pTooltip]="product.description" tooltipPosition="top"
+                        tooltipStyleClass="description-tooltip">
+                        {{ product.description }}
+                    </span>
+                </td>
+                <td>{{ product.category }}</td>
+                <td>{{ product.quantity }}</td>
+                <td>{{ product.price | currency }}</td>
+                <td>
+                    <span [class]="'status-badge status-' + product.inventoryStatus.toLowerCase()">
+                        {{ product.inventoryStatus }}
+                    </span>
+                </td>
+    
+                <td>{{ product.rating }}</td>
+                <td>{{ product.createdAt }}</td>
+    
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

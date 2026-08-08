@@ -29,6 +29,17 @@ export class AppComponent {
           routerLink: '/dialogs/dinamic'
         }
       ]
+    },
+    {
+      label: 'Tables',
+      icon: 'pi pi-box',
+      items: [
+        {
+          label: 'selection checkbox',
+          icon: 'pi pi-window',
+          routerLink: '/tables/selection-checkbox'
+        }
+      ]
     }
   ];
 
